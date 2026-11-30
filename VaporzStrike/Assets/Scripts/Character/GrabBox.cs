@@ -1,40 +1,21 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class GrabBox : MonoBehaviour
 {
-    private List<Player> hits = new List<Player>();
     [SerializeField] private Player player;
-    public Vector2 launchDirection;
-    public float launchForce;
+    public Vector2 launchDirection = new Vector2(1f, 0.35f);
+    public float launchForce = 12f;
 
     private void OnEnable()
     {
+        if (!player) player = GetComponentInParent<Player>();
         GetComponent<BoxCollider>().enabled = true;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Hurtbox"))
-        {
-            NeoHurtbox hurt = other.gameObject.GetComponent<NeoHurtbox>();
-            if (hits.Contains(hurt.getPlayer()))
-            {
-                return; //we already interacted with this player
-            }
-            else
-            {
-                hits.Add(hurt.getPlayer());
-                hurt.getPlayer().getGrabbed(transform);
-                player.doAGrab();
-            }
-
-        }
-    }
-    
-    private void OnDisable()
-    {
-        hits.Clear();
+        if (!isActiveAndEnabled || !player || !other.TryGetComponent(out NeoHurtbox hurt)) return;
+        Player victim = hurt.getPlayer();
+        if (victim && victim != player) player.Combat.TryCapture(victim, this);
     }
 }

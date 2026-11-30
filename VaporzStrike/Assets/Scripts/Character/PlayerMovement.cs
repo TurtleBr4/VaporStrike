@@ -26,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
     private bool inKnockback;
 
     private int timer = 100;
-    private int anotherTimer = 100;
+    private int landingFramesRemaining;
 
     private bool lastFrameGrounded;
     public bool lastFrameDisplacement = false;
@@ -47,17 +47,19 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         psc = GetComponent<PlayerStateController>();
-
-        psc.setActionability(true); //temp
+        resetCombatMotion();
+        psc.setGettingGrabbed(false);
+        psc.setActionability(true);
 
         aiController = GetComponent<AiAgent>();
     }
 
     private void Update()
     {
-        if (psc.getSuccessfulGrab())
+        if (psc.getGettingGrabbed())
         {
-            psc.setActionability(false);
+            dropping = false;
+            return;
         }
 
         if (psc.getActionablility())
@@ -84,13 +86,22 @@ public class PlayerMovement : MonoBehaviour
             timer -= 1;
         }
 
-        if (anotherTimer != 100)
+        if (landingFramesRemaining > 0)
         {
-            anotherTimer -= 1;
+            landingFramesRemaining--;
         }
 
-        Jump();
-        CheckDropping();
+        if (psc.getActionablility())
+        {
+            Jump();
+            CheckDropping();
+        }
+        else
+        {
+            timer = 100;
+            aiJumpRequested = false;
+            dropping = false;
+        }
         ApplyGravity();
 
         lastFrameGrounded = psc.getGrounded();
@@ -99,15 +110,14 @@ public class PlayerMovement : MonoBehaviour
         if (!lastFrameGrounded && psc.getGrounded())
         {
             psc.justLanded = true;
-            anotherTimer = playerData.landingLength;
-            psc.setActionability(false);
+            landingFramesRemaining = Mathf.Max(0, playerData.landingLength);
+            psc.landingRecovery = landingFramesRemaining > 0;
         }
 
-        if (anotherTimer <= 0)
+        if (landingFramesRemaining == 0)
         {
             psc.justLanded = false;
-            psc.setActionability(true);
-            anotherTimer = 100;
+            psc.landingRecovery = false;
         }
     }
 
@@ -278,6 +288,26 @@ public class PlayerMovement : MonoBehaviour
         }
 
         return inputReader.GetLeftStick();
+    }
+
+    public void resetCombatMotion()
+    {
+        hitStunTimer = -1;
+        verticalVelocity = 0f;
+        inKnockback = false;
+        timer = 100;
+        landingFramesRemaining = 0;
+        psc.setHitstun(false);
+        psc.landingRecovery = false;
+        psc.justLanded = psc.justJumped = false;
+    }
+
+    private void LateUpdate()
+    {
+        if (!psc.getGettingGrabbed() || !thePlaceWhereYouStayGrabbed) return;
+        controller.enabled = false;
+        transform.position = thePlaceWhereYouStayGrabbed.position;
+        controller.enabled = true;
     }
 
     public void takeInGrabPosition(Transform t)

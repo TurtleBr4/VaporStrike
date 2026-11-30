@@ -6,72 +6,29 @@ public class NeoHitbox : MonoBehaviour
     [SerializeField] private float damage = 5;
     [SerializeField] private float knockback = 10f;
     [SerializeField] private Vector2 direction;
-    [SerializeField] private Player player; //to grab needed info for the move performed like hitstun
-
-    private List<Player> hits = new List<Player>();
-
-    private Collider hitCollider;
-
-    private void Awake()
-    {
-        hitCollider = GetComponent<Collider>();
-        hitCollider.enabled = false;
-    }
+    [SerializeField] private Player player;
+    private readonly HashSet<Player> hits = new HashSet<Player>();
 
     private void OnEnable()
     {
-        GetComponent<BoxCollider>().enabled = true;
-        if (!player.getFacingRight())
-        {
-            direction.x *= -1;
-        }
+        if (!player) player = GetComponentInParent<Player>();
+        GetComponent<Collider>().enabled = true;
     }
-    /*
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Hurtbox"))
-        {
-            print("faech");
-            NeoHurtbox hurt = collision.gameObject.GetComponent<NeoHurtbox>();
-            if (hits.Contains(hurt.getPlayer()) || hurt.getPlayer() == player)
-            {
-                return; //we already interacted with this player
-            }
-            else
-            {
-                hits.Add(hurt.getPlayer());
-                hurt.getPlayer().takeDamage(damage, new Vector2(direction.x * knockback, direction.y * knockback), player.getCurrentMove().hitStun); //hold
-            }
-
-        }
-    }
-    */
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.CompareTag("Hurtbox"))
-        {
-            NeoHurtbox hurt = other.gameObject.GetComponent<NeoHurtbox>();
-            if (hits.Contains(hurt.getPlayer()) || hurt.getPlayer() == player)
-            {
-                return; //we already interacted with this player
-            }
-            else
-            {
-                hits.Add(hurt.getPlayer());
-                hurt.getPlayer().takeDamage(damage, new Vector2(direction.x * knockback, direction.y * knockback), player.getCurrentMove().hitStun); //hold
-            }
+        if (!isActiveAndEnabled || !player || !other.TryGetComponent(out NeoHurtbox hurt)) return;
+        Player target = hurt.getPlayer();
+        MoveDefinition move = player.getCurrentMove();
+        if (!move || !target || target == player || !hits.Add(target)) return;
 
-        }
+        Vector2 launch = direction;
+        if (!player.getFacingRight()) launch.x *= -1f;
+        Vector3 origin = GetComponent<Collider>().bounds.center;
+        if (((Vector2)(origin - target.Combat.BlockCenter)).sqrMagnitude < 0.0001f)
+            origin = player.Combat.BlockCenter;
+        target.ReceiveStrike(player, origin, damage, launch * knockback, move.hitStun);
     }
 
-    private void OnDisable()
-    {
-        hits.Clear();
-        if (!player.getFacingRight())
-        {
-            direction.x *= -1;
-        }
-    }
+    private void OnDisable() => hits.Clear();
 }

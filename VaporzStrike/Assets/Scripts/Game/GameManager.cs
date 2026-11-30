@@ -329,14 +329,14 @@ public class GameManager : MonoBehaviour
             playerDataArray[1] = playerDatabase.getPlayerById(3);
         }
 
-            if (isMatch && !isTraining)
+        if (isMatch && !isTraining)
+        {
+            if (currentPlayerObj[0] != null && currentPlayerObj[1] != null)
             {
-                if (currentPlayerObj[0] != null && currentPlayerObj[1] != null)
+                if (matchTimer > 0)
                 {
-                    if (matchTimer > 0)
-                    {
-                        // Subtract the time since last frame
-                        matchTimer -= Time.deltaTime;
+                    // Subtract the time since last frame
+                    matchTimer -= Time.deltaTime;
                     if (currentPlayerObj[1].GetComponent<Player>().GetStocks() == 0)
                     {
                         isMatch = false;
@@ -348,37 +348,36 @@ public class GameManager : MonoBehaviour
                         matchResult = ResultType.Player1;
                     }
                 }
+                else
+                {
+                    Debug.Log("Game!");
+                    matchTimer = 0;
+                    isMatch = false;
+
+                    //
+                    if (currentPlayerObj[0].GetComponent<Player>().GetStocks() == currentPlayerObj[1].GetComponent<Player>().GetStocks())
+                    {
+                        matchResult = ResultType.NoContest;
+                    }
+                    else if (currentPlayerObj[1].GetComponent<Player>().GetStocks() > currentPlayerObj[0].GetComponent<Player>().GetStocks())
+                    {
+                        matchResult = ResultType.Player2;
+                    }
                     else
                     {
-                        Debug.Log("Game!");
-                        matchTimer = 0;
-                        isMatch = false;
-
-                        //
-                        if (currentPlayerObj[0].GetComponent<Player>().GetStocks() == currentPlayerObj[1].GetComponent<Player>().GetStocks())
-                    {
-                            matchResult = ResultType.NoContest;
-                        }
-                        else if (currentPlayerObj[1].GetComponent<Player>().GetStocks() > currentPlayerObj[0].GetComponent<Player>().GetStocks())
-                        {
-                            matchResult = ResultType.Player2;
-                        }
-                        else
-                        {
-                            matchResult = ResultType.Player1;
-                        }
-                        //
+                        matchResult = ResultType.Player1;
                     }
+                    //
                 }
             }
-            else
-                {
-            if (HUD.instance == null) return;
-                    Time.timeScale = HUD.instance.trainingSpeed;
-                }
+        }
+        else if (isTraining && HUD.instance != null)
+        {
+            Time.timeScale = HUD.instance.trainingSpeed;
+        }
 
         print(GetFPS());
-       
+
     }
 
     public void Init()
@@ -393,13 +392,14 @@ public class GameManager : MonoBehaviour
     {
         if (newState == gameState.Game)
         {
-            
+            Time.timeScale = 1f;
+
             if (pInputManager)
             {
                 pInputManager.DisableJoining();
             }
             pInputManager.enabled = false; //just in case
-            
+
 
             Application.targetFrameRate = gameFrameRate;
             GameObject guy;
@@ -446,7 +446,7 @@ public class GameManager : MonoBehaviour
         }
         else //this is where we handle the cursor spawning fuck shit >:)
         {
-            
+
             if (!pInputManager)
             {
                 pInputManager = GetComponent<PlayerInputManager>();
@@ -455,7 +455,7 @@ public class GameManager : MonoBehaviour
             pInputManager.DisableJoining();
             index = 0;
             pInputManager.playerPrefab = playerDataArray[index].playerPrefab;
-            
+
         }
     }
 

@@ -25,7 +25,7 @@ public class MoveDefinition : ScriptableObject
     [Min(0)]
     public int bufferDuration = 8;
 
-    [Header("Animation Data")] 
+    [Header("Animation Data")]
     public int animationID = 0;
 
     [Header("Data")]
@@ -40,6 +40,19 @@ public class MoveDefinition : ScriptableObject
     public float displacementMagnitude;
     public int displacementStartFrame;
     public int displacementEndFrame;
+
+    [Header("Projectile")]
+    public bool isProjectileMove;
+    public FighterProjectile projectilePrefab;
+    [Tooltip("Remaining move frames when the projectile appears")]
+    [Min(0)] public int projectileFrame;
+    [Tooltip("ID of a projectile spawn point on FighterMoves. Leave blank to use its default origin.")]
+    public string projectileSpawnPoint;
+
+    [Header("Prop")]
+    public GameObject propPrefab;
+    public Vector3 propLocalPosition;
+    public Vector3 propLocalEulerAngles;
 
     [Header("Hitboxes")]
     public int[] hitboxIDs;

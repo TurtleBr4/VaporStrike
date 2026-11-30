@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[DefaultExecutionOrder(-150)]
 public class NeoInputReader : MonoBehaviour
 {
     private const int HISTORY_SIZE = 16;
@@ -14,7 +15,6 @@ public class NeoInputReader : MonoBehaviour
     [SerializeField] private float directionReleaseThreshold = 0.50f;
 
     private InputAction moveAction;
-    private InputAction rightStickAction;
     private InputAction attackAction;
     private InputAction specialAction;
     private InputAction jumpAction;
@@ -32,7 +32,6 @@ public class NeoInputReader : MonoBehaviour
     private int historyIndex;
 
     private Vector2 leftStick;
-    private Vector2 rightStick;
 
     private bool attack;
     private bool special;
@@ -41,37 +40,23 @@ public class NeoInputReader : MonoBehaviour
     private bool grab;
     private bool parry;
 
-    private void Awake()
+    private void Start()
     {
-        if (playerInput == null)
-        {
-            playerInput =
-                GetComponent<PlayerInput>();
-        }
+        if (!playerInput)
+            playerInput = GetComponent<PlayerInput>();
 
-        moveAction =
-            playerInput.actions["Move"];
+        // PlayerInput initializes its per-player action asset in OnEnable.
+        InputActionAsset actions = playerInput ? playerInput.actions : null;
+        moveAction = actions?.FindAction("Move");
+        attackAction = actions?.FindAction("Attack");
+        specialAction = actions?.FindAction("Special");
+        jumpAction = actions?.FindAction("Jump");
+        shieldAction = actions?.FindAction("Block");
+        grabAction = actions?.FindAction("Grab");
+        parryAction = actions?.FindAction("Parry");
 
-        //rightStickAction =
-          //  playerInput.actions["RightStick"];
-
-        attackAction =
-            playerInput.actions["Attack"];
-
-        specialAction =
-            playerInput.actions["Special"];
-
-        jumpAction =
-            playerInput.actions["Jump"];
-
-        shieldAction =
-            playerInput.actions["Block"];
-
-        grabAction =
-            playerInput.actions["Grab"];
-
-        parryAction =
-            playerInput.actions["Parry"];
+        if (moveAction == null || attackAction == null || specialAction == null || jumpAction == null)
+            Debug.LogWarning("Player input is missing one or more gameplay actions (Move, Attack, Special, Jump).", this);
     }
 
     private void Update()
@@ -86,29 +71,13 @@ public class NeoInputReader : MonoBehaviour
 
     private void ReadInput()
     {
-        leftStick =
-            moveAction.ReadValue<Vector2>();
-        /*
-        rightStick =
-            rightStickAction.ReadValue<Vector2>();*/
-
-        attack =
-            attackAction.IsPressed();
-
-        special =
-            specialAction.IsPressed();
-
-        jump =
-            jumpAction.IsPressed();
-
-        shield =
-            shieldAction.IsPressed();
-
-        grab =
-            grabAction.IsPressed();
-
-        parry =
-            parryAction.IsPressed();
+        leftStick = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
+        attack = attackAction?.IsPressed() ?? false;
+        special = specialAction?.IsPressed() ?? false;
+        jump = jumpAction?.IsPressed() ?? false;
+        shield = shieldAction?.IsPressed() ?? false;
+        grab = grabAction?.IsPressed() ?? false;
+        parry = parryAction?.IsPressed() ?? false;
     }
 
     // =========================================================
@@ -120,7 +89,7 @@ public class NeoInputReader : MonoBehaviour
         currentFrame++;
 
         InputSnapshot previous =
-            history[historyIndex];
+            GetSnapshot(0);
 
         InputSnapshot current =
             new InputSnapshot();
@@ -320,7 +289,7 @@ public class NeoInputReader : MonoBehaviour
         }
 
         int index =
-            historyIndex - 1 - framesAgo;
+            historyIndex - framesAgo;
 
         if (index < 0)
         {

@@ -1,100 +1,47 @@
-
-using UnityEngine;
 using UnityEditor;
+using UnityEngine;
 
 [CustomEditor(typeof(MoveDefinition))]
+[CanEditMultipleObjects]
 public class MoveDefinitionEditor : Editor
 {
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
-
-        // Move
-        EditorGUILayout.LabelField("Move", EditorStyles.boldLabel);
-        Draw("moveName");
-
-        EditorGUILayout.Space();
-
-        // Input
-        EditorGUILayout.LabelField("Input", EditorStyles.boldLabel);
-        Draw("button");
-        Draw("direction");
-
-        EditorGUILayout.Space();
-
-        // Input Forgiveness
-        EditorGUILayout.LabelField("Input Forgiveness", EditorStyles.boldLabel);
-        Draw("directionWindow");
-        Draw("buttonWindow");
-        Draw("bufferDuration");
-
-        EditorGUILayout.Space();
-
-        // Animation
-        EditorGUILayout.LabelField("Animation", EditorStyles.boldLabel);
-        Draw("animationID");
-
-        EditorGUILayout.Space();
-
-        // Data
-        EditorGUILayout.LabelField("Data", EditorStyles.boldLabel);
-        Draw("isAirMove");
-        Draw("frameTime");
-        Draw("hitStun");
-        Draw("cancelTime");
-
-        EditorGUILayout.Space();
-
-        // Displacement
-        EditorGUILayout.LabelField("Displacement", EditorStyles.boldLabel);
-
-        Draw("hasDisplacement");
-
-        if (Find("hasDisplacement").boolValue)
+        bool projectile = false;
+        bool prop = false;
+        bool displacement = false;
+        SerializedProperty field = serializedObject.GetIterator();
+        bool enterChildren = true;
+        while (field.NextVisible(enterChildren))
         {
-            EditorGUI.indentLevel++;
-
-            Draw("displacementDirection");
-            Draw("displacementMagnitude");
-
-            EditorGUILayout.Space(3);
-
-            EditorGUILayout.LabelField("Timing", EditorStyles.boldLabel);
-
-            Draw("displacementStartFrame");
-            Draw("displacementEndFrame");
-
-            EditorGUI.indentLevel--;
+            enterChildren = false;
+            switch (field.name)
+            {
+                case "m_Script":
+                    using (new EditorGUI.DisabledScope(true)) EditorGUILayout.PropertyField(field);
+                    continue;
+                case "projectilePrefab":
+                case "projectileFrame":
+                case "projectileSpawnPoint":
+                    if (!projectile) continue;
+                    break;
+                case "propLocalPosition":
+                case "propLocalEulerAngles":
+                    if (!prop) continue;
+                    break;
+                case "displacementDirection":
+                case "displacementMagnitude":
+                case "displacementStartFrame":
+                case "displacementEndFrame":
+                    if (!displacement) continue;
+                    break;
+            }
+            EditorGUILayout.PropertyField(field, true);
+            if (field.name == "isProjectileMove") projectile = !field.hasMultipleDifferentValues && field.boolValue;
+            if (field.name == "propPrefab") prop = !field.hasMultipleDifferentValues && field.objectReferenceValue != null;
+            if (field.name == "hasDisplacement") displacement = field.boolValue || field.hasMultipleDifferentValues;
         }
-
-        // Hitboxes
-        EditorGUILayout.LabelField("Hitboxes", EditorStyles.boldLabel);
-        Draw("hitboxIDs");
-        Draw("hitboxStartFrames");
-        Draw("hitboxEndFrames");
-
         serializedObject.ApplyModifiedProperties();
-    }
-
-    private void Draw(string propertyName)
-    {
-        SerializedProperty property = Find(propertyName);
-
-        if (property != null)
-        {
-            EditorGUILayout.PropertyField(property, true);
-        }
-        else
-        {
-            EditorGUILayout.HelpBox(
-                "Missing property: " + propertyName,
-                MessageType.Warning
-            );
-        }
-    }
-
-    private SerializedProperty Find(string propertyName)
-    {
-        return serializedObject.FindProperty(propertyName);
     }
 }

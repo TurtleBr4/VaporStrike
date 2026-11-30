@@ -16,7 +16,7 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        if (playerData)
+        if (playerData && playerData.grabboxDuration > 0 && playerData.grabboxStartFrame != playerData.grabboxEndFrame)
         {
             moves.grabboxStart = playerData.grabboxStartFrame;
             moves.grabboxEnd = playerData.grabboxEndFrame;
@@ -52,22 +52,37 @@ public class Player : MonoBehaviour
     }
     public void takeDamage(float dmg, Vector2 direction, int hitstun)
     {
-        Percent += dmg;
-        playerMove.TakeKnockback(direction, hitstun, Percent);
+        ReceiveStrike(null, transform.position - (Vector3)direction, dmg, direction, hitstun);
     }
 
-    public void getGrabbed(Transform position) //TO DO: link the grabbox's position to the player while being grabbed
+    public FighterMoves Combat => moves;
+
+    public void ReceiveStrike(Player attacker, Vector3 origin, float damage, Vector2 launch, int hitstun)
     {
-        playerMove.takeInGrabPosition(position);
-        playerState.setActionability(false);
-        playerState.setGettingGrabbed(true);
+        if (moves.Defends(attacker, origin)) return;
+        ApplyHit(damage, launch, hitstun);
     }
 
-    public void doAGrab() //set the player to a state where they can choose to throw
+    public void ApplyHit(float damage, Vector2 launch, int hitstun)
     {
-        playerState.setActionability(false);
-        playerState.setSuccessfulGrab(true);
-        print("grabbed a guy!");
+        moves.InterruptCombat();
+        Percent += damage;
+        if (hitstun > 0 || launch.sqrMagnitude > 0f)
+            playerMove.TakeKnockback(launch, hitstun, Percent);
+    }
+
+    // Retain the original entry points for prefab events and older callers.
+    public void getGrabbed(Transform position)
+    {
+        if (!position) return;
+        GrabBox box = position.GetComponentInParent<GrabBox>();
+        Player source = position.GetComponentInParent<Player>();
+        if (box && source && source != this) source.Combat.TryCapture(this, box);
+    }
+
+    public void doAGrab()
+    {
+        // Capture and both fighters' state now change together inside TryCapture.
     }
 
     public MoveDefinition getCurrentMove()
@@ -82,6 +97,8 @@ public class Player : MonoBehaviour
 
     public void doBlastZoneDeath()
     {
+        moves.InterruptCombat();
+        playerMove.resetCombatMotion();
         stocks--;
         Percent = 0;
     }

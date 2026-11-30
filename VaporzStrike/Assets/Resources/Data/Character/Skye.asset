@@ -17,7 +17,7 @@ MonoBehaviour:
   playerId: 3
   weight: 45
   moveSpeed: 15
-  jumpPower: 6
+  jumpPower: 20
   airSpeed: 25
   maxFallSpeed: 35
   mugshot: {fileID: 21300000, guid: b080cad907674224cb13c00223f7d490, type: 3}
