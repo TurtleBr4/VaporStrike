@@ -323,6 +323,7 @@ public class GameManager : MonoBehaviour
 
     public void Update()
     {
+        lootPool = Resources.LoadAll<Item>("Items");
         if (debugFlag)
         {
             //playerDataArray[0] = playerDatabase.getPlayerById(2);

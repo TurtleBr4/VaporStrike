@@ -51,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
         psc.setGettingGrabbed(false);
         psc.setActionability(true);
 
+        playerData = GetComponent<Player>().getPlayerData();
         aiController = GetComponent<AiAgent>();
     }
 
@@ -131,8 +132,13 @@ public class PlayerMovement : MonoBehaviour
     private void Move()
     {
         Vector2 stick = GetMovementInput();
+        Vector3 movement = 0 * Vector3.right * stick.x;
+        if (playerData != null)
+        {
+            movement = Vector3.right * stick.x * playerData.moveSpeed;
+        }
+        
 
-        Vector3 movement = Vector3.right * stick.x * playerData.moveSpeed;
 
         if (movement.x >= 0.2f || movement.x <= -0.2f)
         {

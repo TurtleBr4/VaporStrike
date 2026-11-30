@@ -815,11 +815,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Dummy
   Percent: 0
+  stocks: 3
   playerID: 1
   playerState: {fileID: 3676325506946823704}
   playerMove: {fileID: 5787352164172695301}
   moves: {fileID: 2746750216088901723}
-  playerData: {fileID: 0}
+  playerData: {fileID: 11400000, guid: 49646391299df3249bdfce932e86a40e, type: 2}
 --- !u!114 &3676325506946823704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -842,6 +843,7 @@ MonoBehaviour:
   isGettingGrabbed: 0
   isInvincible: 0
   isInAnimationDisplacement: 0
+  isCurrentlyGrabbingAPlayer: 0
   justJumped: 0
   justLanded: 0
 --- !u!114 &2746750216088901723
@@ -857,6 +859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   psc: {fileID: 0}
+  playerMove: {fileID: 0}
   aiController: {fileID: 0}
   inputReader: {fileID: 4217348889030916467}
   inputBuffer: {fileID: 1037118217790228832}
@@ -900,7 +903,6 @@ MonoBehaviour:
   - {fileID: -6294502380388427035, guid: d28dd93fc6e9f1f4ab8426cb20b82f15, type: 3}
   - {fileID: 826431638391172630, guid: d28dd93fc6e9f1f4ab8426cb20b82f15, type: 3}
   isAnimatingAndAttacking: 0
-  isInSecondaryAction: 0
   frameCount: 0
   animControl: {fileID: 374111442669371382}
   currentAnimation: {fileID: 0}
@@ -958,6 +960,24 @@ MonoBehaviour:
   grabboxStart: 15
   grabboxEnd: 5
   grabDuration: 20
+  parryFrames: 2
+  parryAdvantageFrames: 12
+  missedParryRecovery: 8
+  shieldArc: 110
+  shieldRadius: 0.9
+  shieldCenter: {fileID: 0}
+  shieldPrefab: {fileID: 0}
+  defaultShieldMaterial: {fileID: 0}
+  shieldDeadzone: 0.2
+  grabHoldPoint: {fileID: 0}
+  maxHoldFrames: 90
+  throwRecoveryFrames: 15
+  throwDamage: 6
+  throwHitstun: 16
+  backThrowClip: {fileID: 0}
+  projectileOrigin: {fileID: 0}
+  projectileSpawnPoints: []
+  propSocket: {fileID: 0}
 --- !u!114 &5787352164172695301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -971,15 +991,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   psc: {fileID: 0}
-  player: {fileID: 0}
+  playerData: {fileID: 0}
   inputReader: {fileID: 4217348889030916467}
-  moveSpeed: 8
-  animatedModel: {fileID: 7374155164027347169}
-  jumpForce: 13.5
   gravity: 30
-  maxFallSpeed: 20
-  jumpSquatLength: 7
-  landingLength: 7
+  thePlaceWhereYouStayGrabbed: {fileID: 0}
   lastFrameDisplacement: 0
   dropping: 0
 --- !u!114 &7244625230645881865
@@ -7828,11 +7843,6 @@ Transform:
 --- !u!4 &7101198344039500221 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8747800987331806574, guid: 2f2102f70f7794d4e9b0711afe702dc0, type: 3}
-  m_PrefabInstance: {fileID: 2011676246431780051}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &7374155164027347169 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -163066445757010894, guid: 2f2102f70f7794d4e9b0711afe702dc0, type: 3}
   m_PrefabInstance: {fileID: 2011676246431780051}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7698156219837023439 stripped

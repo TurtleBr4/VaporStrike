@@ -363,6 +363,8 @@ public class HUD : MonoBehaviour
     }
     public void ToCharacterSelect()
     {
+        if (GameObject.Find("Theme") != null)
+            Destroy(GameObject.Find("Theme"));
         GameManager.instance.isTraining = false;
         isPaused = false;
         Time.timeScale = 1f;

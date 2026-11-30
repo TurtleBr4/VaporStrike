@@ -17,10 +17,12 @@ MonoBehaviour:
   playerId: 4
   weight: 45
   moveSpeed: 15
-  jumpPower: 6
+  jumpPower: 20
   airSpeed: 25
   maxFallSpeed: 35
   mugshot: {fileID: 21300000, guid: eb5002c8887e7674b8abbf91eee66dfd, type: 3}
   grabboxStartFrame: 0
   grabboxEndFrame: 0
   grabboxDuration: 0
+  jumpSquatLength: 0
+  landingLength: 0

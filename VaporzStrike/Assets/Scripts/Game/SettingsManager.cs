@@ -13,7 +13,7 @@ public class SettingsManager : MonoBehaviour
     public float sfx = 1f;
 
     [Header ("Graphics Settings")]
-    public bool fullscreen = false;
+    public bool fullscreen = true;
     public bool vSync = true;
     public bool shadows = true;
     public bool postProcsessing = true;
