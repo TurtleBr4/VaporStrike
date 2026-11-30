@@ -1393,6 +1393,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skye
       objectReference: {fileID: 0}
+    - target: {fileID: 3636766792681093015, guid: 2fa67ecb3e49b384193b12660b99a3ea, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4258082508430758349, guid: 2fa67ecb3e49b384193b12660b99a3ea, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.48

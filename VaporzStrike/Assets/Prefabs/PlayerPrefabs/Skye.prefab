@@ -471,9 +471,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 243fa218ec6581c43976fbf214f1c259, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 5
+  damage: 12
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 0, y: -10}
   player: {fileID: 3796617669411208754}
 --- !u!54 &5044897114292638703
 Rigidbody:
@@ -1537,9 +1537,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 243fa218ec6581c43976fbf214f1c259, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 5
+  damage: 15
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 1, y: 1}
   player: {fileID: 3796617669411208754}
 --- !u!54 &6402610049328846860
 Rigidbody:
@@ -1878,7 +1878,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 5
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 1, y: 0}
   player: {fileID: 3796617669411208754}
 --- !u!54 &7958794089270951904
 Rigidbody:
@@ -2184,7 +2184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 5
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 3, y: 1}
   player: {fileID: 3796617669411208754}
 --- !u!54 &1360987466561984864
 Rigidbody:
@@ -3346,9 +3346,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 243fa218ec6581c43976fbf214f1c259, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 5
+  damage: 30
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 1, y: 5}
   player: {fileID: 3796617669411208754}
 --- !u!54 &8890249284349469191
 Rigidbody:
@@ -3501,7 +3501,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 5
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: -1, y: 0}
   player: {fileID: 3796617669411208754}
 --- !u!54 &2023115533711111169
 Rigidbody:
@@ -4882,7 +4882,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 5
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 0.5, y: 0}
   player: {fileID: 3796617669411208754}
 --- !u!54 &775115426778057462
 Rigidbody:
@@ -5033,9 +5033,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 243fa218ec6581c43976fbf214f1c259, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 5
+  damage: 20
   knockback: 10
-  direction: {x: 0, y: 0}
+  direction: {x: 0, y: 2}
   player: {fileID: 3796617669411208754}
 --- !u!54 &5938240165744519747
 Rigidbody:
