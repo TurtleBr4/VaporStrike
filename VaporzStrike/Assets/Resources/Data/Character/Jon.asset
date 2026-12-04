@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cecc3e7b446348e793db656ccb86518, type: 3}
+  m_Name: Jon
+  m_EditorClassIdentifier: 
+  playerName: Jon
+  playerPrefab: {fileID: 5477473692715423518, guid: c8ef5ec7eb66c2f4fab0f036680b0948, type: 3}
+  playerId: 5
+  weight: 50
+  moveSpeed: 15
+  jumpPower: 25
+  airSpeed: 20
+  maxFallSpeed: 15
+  mugshot: {fileID: 21300000, guid: b080cad907674224cb13c00223f7d490, type: 3}
+  grabboxStartFrame: 15
+  grabboxEndFrame: 5
+  grabboxDuration: 20
+  jumpSquatLength: 7
+  landingLength: 7
