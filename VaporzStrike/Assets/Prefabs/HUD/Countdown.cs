@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Countdown : MonoBehaviour
 {
+    //
     public GameObject hud;
     public GameObject strikeText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,6 +18,7 @@ public class Countdown : MonoBehaviour
     }
     public void PreEnd()
     {
+        strikeText.SetActive(true);
         strikeText.GetComponent<Animator>().enabled = true;
     }
     public void End()
@@ -26,4 +28,5 @@ public class Countdown : MonoBehaviour
         GameManager.instance.isMatch = true;
 
     }
+    //
 }
