@@ -21,7 +21,7 @@ MonoBehaviour:
   animationID: 4
   isAirMove: 0
   frameTime: 60
-  hitStun: 0
+  hitStun: 15
   cancelTime: 0
   hasDisplacement: 0
   displacementDirection: {x: 0, y: 0}
@@ -32,9 +32,9 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   projectileFrame: 0
   projectileSpawnPoint: 
-  propPrefab: {fileID: 0}
+  propPrefab: {fileID: 919132149155446097, guid: 0dfb04aa03ccd8448bfb18a81c19eb92, type: 3}
   propLocalPosition: {x: 0, y: 0, z: 0}
   propLocalEulerAngles: {x: 0, y: 0, z: 0}
-  hitboxIDs: 00000000
-  hitboxStartFrames: 09000000
-  hitboxEndFrames: 0d000000
+  hitboxIDs: 0000000001000000
+  hitboxStartFrames: 1700000017000000
+  hitboxEndFrames: 2100000021000000

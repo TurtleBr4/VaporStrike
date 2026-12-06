@@ -35,6 +35,6 @@ MonoBehaviour:
   propPrefab: {fileID: 0}
   propLocalPosition: {x: 0, y: 0, z: 0}
   propLocalEulerAngles: {x: 0, y: 0, z: 0}
-  hitboxIDs: 0100000000000000
-  hitboxStartFrames: 090000000f000000
-  hitboxEndFrames: 0e00000014000000
+  hitboxIDs: 0000000001000000
+  hitboxStartFrames: 1e00000026000000
+  hitboxEndFrames: 3500000035000000

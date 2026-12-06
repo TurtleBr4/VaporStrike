@@ -36,5 +36,5 @@ MonoBehaviour:
   propLocalPosition: {x: 0, y: 0, z: 0}
   propLocalEulerAngles: {x: 0, y: 0, z: 0}
   hitboxIDs: 00000000
-  hitboxStartFrames: 19000000
-  hitboxEndFrames: 0a000000
+  hitboxStartFrames: 0f000000
+  hitboxEndFrames: 17000000
