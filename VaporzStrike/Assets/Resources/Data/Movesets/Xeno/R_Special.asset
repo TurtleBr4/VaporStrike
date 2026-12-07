@@ -20,10 +20,21 @@ MonoBehaviour:
   bufferDuration: 8
   animationID: 2
   isAirMove: 0
-  frameTime: 0
-  hitStun: 0
+  frameTime: 82
+  hitStun: 45
   cancelTime: 0
-  hasDisplacement: 0
-  hitboxIDs: 
-  hitboxStartFrames: 
-  hitboxEndFrames: 
+  hasDisplacement: 1
+  displacementDirection: {x: 1, y: 0}
+  displacementMagnitude: 20
+  displacementStartFrame: 40
+  displacementEndFrame: 52
+  isProjectileMove: 0
+  projectilePrefab: {fileID: 0}
+  projectileFrame: 0
+  projectileSpawnPoint: 
+  propPrefab: {fileID: 0}
+  propLocalPosition: {x: 0, y: 0, z: 0}
+  propLocalEulerAngles: {x: 0, y: 0, z: 0}
+  hitboxIDs: 0100000000000000
+  hitboxStartFrames: 3400000028000000
+  hitboxEndFrames: 3e0000003e000000

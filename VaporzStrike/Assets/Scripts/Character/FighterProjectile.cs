@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Author the prefab facing world +X. A swept sphere supplies the hit volume.
 public class FighterProjectile : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float speed = 12f;
@@ -84,7 +83,7 @@ public class FighterProjectile : MonoBehaviour
         flying = false;
         if (target)
         {
-            // Aim checks use the incoming trajectory even when the shooter has crossed sides.
+            // aim checks use the incoming trajectory even when the shooter has crossed sides.
             Vector3 origin = target.Combat.BlockCenter - (Vector3)trajectory;
             target.ReceiveStrike(owner, origin, damage, launchForce, stun);
         }

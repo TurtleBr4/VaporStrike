@@ -26,6 +26,7 @@ public class FighterMoves : MonoBehaviour
     [SerializeField] private Dictionary<int, AnimationClip> idToAnimation;
     [SerializeField] private AnimationClip currentAnimation;
     [SerializeField] private MoveDefinition currentMove;
+    [SerializeField] private float modelYawOffset;
 
     [Header("Hitbox Data")]
     [SerializeField] private MoveHitboxGroup[] hitboxes;
@@ -67,29 +68,27 @@ public class FighterMoves : MonoBehaviour
     }
     private void Update()
     {
-        if (Time.timeScale == 0f) return;
-        if (isAnimatingAndAttacking) AttackingChecks();
+        if (Time.timeScale == 0f)
+            return;
+
+        if (isAnimatingAndAttacking)
+            AttackingChecks();
 
         if (!UpdateSecondary() && psc.getActionablility())
         {
-            if (!StartSecondary()) CheckMoves();
+            if (!StartSecondary())
+                CheckMoves();
         }
+
         if (!isAnimatingAndAttacking && secondary == Secondary.None &&
             !psc.getGettingGrabbed() && !psc.getHitstun())
+        {
             CheckOtherAnimations();
+        }
 
-        if (!psc.getFacingRight())
-        {
-            Vector3 currentAngles = animControl.transform.eulerAngles;
-            currentAngles.y = -90f;
-            animControl.transform.eulerAngles = currentAngles;
-        }
-        else
-        {
-            Vector3 currentAngles = animControl.transform.eulerAngles;
-            currentAngles.y = 90f;
-            animControl.transform.eulerAngles = currentAngles;
-        }
+        Vector3 angles = animControl.transform.eulerAngles;
+        angles.y = (psc.getFacingRight() ? 90f : -90f) + modelYawOffset;
+        animControl.transform.eulerAngles = angles;
     }
 
 

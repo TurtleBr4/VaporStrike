@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc15e4d307274d10917ebd3e4323f7f, type: 3}
+  m_Name: D_Air
+  m_EditorClassIdentifier: 
+  moveName: Down Air
+  button: 0
+  direction: 4
+  directionWindow: 6
+  buttonWindow: 6
+  bufferDuration: 8
+  animationID: 9
+  isAirMove: 1
+  frameTime: 60
+  hitStun: 15
+  cancelTime: 0
+  hasDisplacement: 0
+  displacementDirection: {x: 0, y: 0}
+  displacementMagnitude: 0
+  displacementStartFrame: 0
+  displacementEndFrame: 0
+  isProjectileMove: 1
+  projectilePrefab: {fileID: 526378686213379780, guid: c113d19a90c5d524581a92059b5459b5, type: 3}
+  projectileFrame: 30
+  projectileSpawnPoint: 
+  propPrefab: {fileID: 0}
+  propLocalPosition: {x: 0, y: 0, z: 0}
+  propLocalEulerAngles: {x: 0, y: 0, z: 0}
+  hitboxIDs: 
+  hitboxStartFrames: 
+  hitboxEndFrames: 

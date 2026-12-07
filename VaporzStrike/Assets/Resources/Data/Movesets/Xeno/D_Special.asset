@@ -12,20 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fc15e4d307274d10917ebd3e4323f7f, type: 3}
   m_Name: D_Special
   m_EditorClassIdentifier: 
-  moveName: 
-  button: 0
-  direction: 0
+  moveName: Down Special
+  button: 1
+  direction: 4
   directionWindow: 6
   buttonWindow: 6
   bufferDuration: 8
   animationID: 4
   isAirMove: 0
-  frameTime: 0
-  hitStun: 0
+  frameTime: 82
+  hitStun: 25
   cancelTime: 0
   hasDisplacement: 1
   displacementDirection: {x: 0, y: 0}
   displacementMagnitude: 0
-  hitboxIDs: 
-  hitboxStartFrames: 
-  hitboxEndFrames: 
+  displacementStartFrame: 0
+  displacementEndFrame: 0
+  isProjectileMove: 0
+  projectilePrefab: {fileID: 0}
+  projectileFrame: 0
+  projectileSpawnPoint: 
+  propPrefab: {fileID: 0}
+  propLocalPosition: {x: 0, y: 0, z: 0}
+  propLocalEulerAngles: {x: 0, y: 0, z: 0}
+  hitboxIDs: 0100000000000000
+  hitboxStartFrames: 430000002d000000
+  hitboxEndFrames: 4d0000003c000000
