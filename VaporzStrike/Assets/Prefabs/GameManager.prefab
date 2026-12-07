@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1352962923526179158}
   - component: {fileID: 3161504507945357589}
   - component: {fileID: 6378236326960609690}
+  - component: {fileID: 926138432273793378}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -65,6 +66,7 @@ MonoBehaviour:
   index: 0
   playerDatabase: {fileID: 0}
   pInputManager: {fileID: 6378236326960609690}
+  lootPool: []
 --- !u!114 &6378236326960609690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,3 +124,18 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &926138432273793378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2827101873876866546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2ad7f88fbe1d614b8910d23a912d933, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseLifetime: 25
+  VFXPrefab: {fileID: 3871148686774403699, guid: 988e5d5a6463d5b478f3d81705abe9a9, type: 3}
+  vfxPow: {fileID: 21300000, guid: 6ae31de53e85e2b45915b3c4a7b95a33, type: 3}

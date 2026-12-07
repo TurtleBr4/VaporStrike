@@ -5353,7 +5353,7 @@ MonoBehaviour:
       m_Calls: []
   m_Texture: {fileID: 0}
   fill: 0
-  thickness: -4477.7085
+  thickness: 0
   sides: 3
   rotation: 90
   VerticesDistances:

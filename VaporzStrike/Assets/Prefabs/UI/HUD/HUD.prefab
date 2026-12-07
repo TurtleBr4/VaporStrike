@@ -1478,12 +1478,12 @@ MonoBehaviour:
   m_text: 'Left Joystick - Move Around
 
 
-    A - Jump
+    A - Normal Attack
 
     B - Special Attack
 
     X
-    - Normal Attack
+    - Jump
 
     Y - Parry'
   m_isRightToLeft: 0

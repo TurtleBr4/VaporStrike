@@ -119,6 +119,8 @@ public class HUD : MonoBehaviour
         {
             if (GameManager.instance.isTraining)
             {
+                if (GameObject.Find("Theme") != null)
+                    Destroy(GameObject.Find("Theme"));
                 isPaused = false;
                 Time.timeScale = 1f;
                 GameManager.instance.changeState(gameState.Menu);
@@ -140,6 +142,8 @@ public class HUD : MonoBehaviour
             Time.timeScale *= (Time.timeScale*0.1f);
 
             if (Gamepad.current.startButton.wasPressedThisFrame) {
+                if (GameObject.Find("Theme") != null)
+                    Destroy(GameObject.Find("Theme"));
                 isPaused = false;
                 Time.timeScale = 1f; 
                 GameManager.instance.changeState(gameState.Menu);
@@ -374,6 +378,8 @@ public class HUD : MonoBehaviour
     }
     public void ToMainMenu()
     {
+        if (GameObject.Find("Theme") != null)
+            Destroy(GameObject.Find("Theme"));
         GameManager.instance.isTraining = false;
         isPaused = false;
         Time.timeScale = 1f;
