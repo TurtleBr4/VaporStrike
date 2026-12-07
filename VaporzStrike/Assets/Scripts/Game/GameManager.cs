@@ -443,6 +443,17 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Player count: " + playerCount);
             }
 
+            PlayerData p1Data = playerDataArray[0];
+            PlayerData p2Data = playerDataArray[1];
+
+            if (p1Data != null && p2Data != null &&
+                p1Data.playerId == p2Data.playerId &&
+                currentPlayerObj[1] != null &&
+                currentPlayerObj[1].TryGetComponent(out FighterPalette palette))
+            {
+                palette.ApplyAltPalette();
+            }
+
             level.cam.init();
         }
         else //this is where we handle the cursor spawning fuck shit >:)

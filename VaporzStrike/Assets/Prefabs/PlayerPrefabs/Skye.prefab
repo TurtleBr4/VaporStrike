@@ -886,6 +886,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4258082508430758349}
   - component: {fileID: 4571841648724480682}
+  - component: {fileID: 4584394067195226603}
   - component: {fileID: 3796617669411208754}
   - component: {fileID: 3676325506946823704}
   - component: {fileID: 2746750216088901723}
@@ -946,6 +947,32 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: -1.7, z: 0}
+--- !u!114 &4584394067195226603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3110932208367537764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da14a5a993232354e90e135efb79e8ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelRoot: {fileID: 2044723970830576440}
+  altPalette:
+  - originalMaterial: {fileID: 2100000, guid: 2424fdc425fd20442a7651d4cd4cf092, type: 2}
+    altColor: {r: 0.60784316, g: 0.5233607, b: 0.27450982, a: 1}
+    colorProperty: _Color
+  - originalMaterial: {fileID: 2100000, guid: 3fa45f36e38d6ec449232cbf59d6061c, type: 2}
+    altColor: {r: 0.4, g: 0.29803923, b: 0.3859729, a: 0}
+    colorProperty: _Color
+  - originalMaterial: {fileID: 2100000, guid: 7af4a85d8c435d647a8141af71947241, type: 2}
+    altColor: {r: 0.60784316, g: 0.49335748, b: 0.27450982, a: 0}
+    colorProperty: _Color
+  - originalMaterial: {fileID: 2100000, guid: d24d53baf7144284592c49a0574499ff, type: 2}
+    altColor: {r: 0.8980392, g: 0.8003752, b: 0.5019608, a: 0}
+    colorProperty: _Color
 --- !u!114 &3796617669411208754
 MonoBehaviour:
   m_ObjectHideFlags: 0
