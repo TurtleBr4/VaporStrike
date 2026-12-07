@@ -32,9 +32,9 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   projectileFrame: 0
   projectileSpawnPoint: 
-  propPrefab: {fileID: 0}
+  propPrefab: {fileID: 919132149155446097, guid: 0dfb04aa03ccd8448bfb18a81c19eb92, type: 3}
   propLocalPosition: {x: 0, y: 0, z: 0}
   propLocalEulerAngles: {x: 0, y: 0, z: 0}
-  hitboxIDs: 00000000
-  hitboxStartFrames: 0a000000
-  hitboxEndFrames: 19000000
+  hitboxIDs: 0000000001000000
+  hitboxStartFrames: 1700000026000000
+  hitboxEndFrames: 2600000035000000

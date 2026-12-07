@@ -23,10 +23,10 @@ MonoBehaviour:
   frameTime: 53
   hitStun: 0
   cancelTime: 0
-  hasDisplacement: 0
+  hasDisplacement: 1
   displacementDirection: {x: 1, y: 0}
   displacementMagnitude: 4
-  displacementStartFrame: 42
+  displacementStartFrame: 8
   displacementEndFrame: 29
   isProjectileMove: 0
   projectilePrefab: {fileID: 0}
@@ -36,5 +36,5 @@ MonoBehaviour:
   propLocalPosition: {x: 0, y: 0, z: 0}
   propLocalEulerAngles: {x: 0, y: 0, z: 0}
   hitboxIDs: 00000000
-  hitboxStartFrames: 16000000
-  hitboxEndFrames: 23000000
+  hitboxStartFrames: 1e000000
+  hitboxEndFrames: 2d000000
