@@ -67,6 +67,7 @@ public class Player : MonoBehaviour
     {
         moves.InterruptCombat();
         Percent += damage;
+        VFXManager.instance.SpawnVFX(this.transform.position);
         if (hitstun > 0 || launch.sqrMagnitude > 0f)
             playerMove.TakeKnockback(launch, hitstun, Percent);
     }

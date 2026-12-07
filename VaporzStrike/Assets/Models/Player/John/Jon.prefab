@@ -7574,8 +7574,9 @@ Animation:
   m_GameObject: {fileID: 4452998754853429949}
   m_Enabled: 1
   serializedVersion: 4
-  m_Animation: {fileID: -5480419611278045171, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
+  m_Animation: {fileID: -7361427651036151181, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   m_Animations:
+  - {fileID: -7361427651036151181, guid: 2f2102f70f7794d4e9b0711afe702dc0, type: 3}
   - {fileID: 5145112842440392069, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   - {fileID: -1624362430800791205, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: 4994550543474056184, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
@@ -7584,7 +7585,6 @@ Animation:
   - {fileID: -303779048819248710, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   - {fileID: 826431638391172630, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: -6294502380388427035, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
-  - {fileID: -7361427651036151181, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: 3691993628703567819, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: -1615467555452037304, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: 856834038554445425, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
@@ -7599,6 +7599,9 @@ Animation:
   - {fileID: -397380554123863864, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: 2150090129236064591, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
   - {fileID: -7408169452568876525, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
+  - {fileID: -3100369314251171874, guid: d20bc4c17452d9c40842574aa5de8120, type: 3}
+  - {fileID: 6413899190806413072, guid: d20bc4c17452d9c40842574aa5de8120, type: 3}
+  - {fileID: 6480610267109901665, guid: d20bc4c17452d9c40842574aa5de8120, type: 3}
   m_WrapMode: 0
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
@@ -7779,6 +7782,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Jon
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1427564092133216371, guid: 6e8dbfddaa3e4324f9407c78289a34ce, type: 3}
@@ -7873,7 +7880,7 @@ MonoBehaviour:
   Name: John
   Percent: 0
   stocks: 3
-  playerID: 3
+  playerID: 0
   playerState: {fileID: 100158125086242600}
   playerMove: {fileID: 5635857412520227757}
   moves: {fileID: 8297805434889224341}
@@ -7890,8 +7897,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d348765730a21d34e9953772fbacd2b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isActionable: 0
-  isGrounded: 0
+  isActionable: 1
+  isGrounded: 1
   isFacingRight: 0
   isMoving: 0
   isHitstun: 0
@@ -7922,21 +7929,21 @@ MonoBehaviour:
   inputBuffer: {fileID: 308171735387117597}
   inputInterpreter: {fileID: 277928652013618831}
   moves:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 12a2b197e04457749aca230b211389bf, type: 2}
+  - {fileID: 11400000, guid: 5340f3e1be9718242b71a5ed8ddc3a14, type: 2}
+  - {fileID: 11400000, guid: 2a2a485cc057c2746869cfe0f8755276, type: 2}
+  - {fileID: 11400000, guid: ed5c35dccefa02e4d8200afb9d2ded24, type: 2}
+  - {fileID: 11400000, guid: ae2a483dbf689e14c9eb5e4883661b4a, type: 2}
+  - {fileID: 11400000, guid: 85965ebf0b705874a93489072e775036, type: 2}
+  - {fileID: 11400000, guid: a481a59c7d63fc9489e807b09b956c07, type: 2}
+  - {fileID: 11400000, guid: 22ca6a664fb277448b5c2e3c7f169aa1, type: 2}
+  - {fileID: 11400000, guid: 111ffc3dda2a6664c9ee1b55a88821ad, type: 2}
+  - {fileID: 11400000, guid: 9042d8a38779b794c8163af0bd77a5ec, type: 2}
+  - {fileID: 11400000, guid: 88b55f6c8a979e948bc8db034e11111f, type: 2}
+  - {fileID: 11400000, guid: cfd95abef52905547976dc9e68b37abb, type: 2}
+  - {fileID: 11400000, guid: e71c9b3fe2ca65847afbc4ea9943383c, type: 2}
+  - {fileID: 11400000, guid: 37af8d598dd8b7648a20e6e7673bbfbf, type: 2}
+  - {fileID: 11400000, guid: 51099065eb55cdb4788d49b0da2fa922, type: 2}
   animations:
   - {fileID: 3691993628703567819, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   - {fileID: -1615467555452037304, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
@@ -7954,14 +7961,14 @@ MonoBehaviour:
   - {fileID: -6561573113300061979, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   - {fileID: -1416863200435273855, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   nonAttackingAnimations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: -7361427651036151181, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: -5480419611278045171, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: -512320013847864616, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: 1861531197328173456, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: -1705864021890949423, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: -6294502380388427035, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: -6294502380388427035, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
+  - {fileID: 826431638391172630, guid: 5c142b20bc45ded4a8300bc47aabc927, type: 3}
   isAnimatingAndAttacking: 0
   frameCount: 0
   animControl: {fileID: 5883568671166437547}

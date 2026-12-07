@@ -7,6 +7,7 @@ public class InputInterpreter : MonoBehaviour
 
     public bool CheckMove(MoveDefinition move)
     {
+        if (inputReader == null) return false;
         int buttonFrame =
             inputReader.FindPressedFrame(
                 move.button,
