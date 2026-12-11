@@ -7,7 +7,12 @@ public class InputInterpreter : MonoBehaviour
 
     public bool CheckMove(MoveDefinition move)
     {
-        if (inputReader == null) return false;
+        return GetMovePressFrame(move) >= 0;
+    }
+
+    public int GetMovePressFrame(MoveDefinition move)
+    {
+        if (inputReader == null) return -1;
         int buttonFrame =
             inputReader.FindPressedFrame(
                 move.button,
@@ -16,19 +21,19 @@ public class InputInterpreter : MonoBehaviour
 
         if (buttonFrame == -1)
         {
-            return false;
+            return -1;
         }
 
         if (move.direction == InputDirection.Neutral)
         {
-            return true;
+            return buttonFrame;
         }
 
         return inputReader.WasDirectionNearFrame(
             move.direction,
             buttonFrame,
             move.directionWindow
-        );
+        ) ? buttonFrame : -1;
     }
 
     public bool CheckParry(int buttonWindow)
@@ -82,32 +87,28 @@ public class InputInterpreter : MonoBehaviour
 
     public bool TryGetMove(
         MoveDefinition[] moves,
+        bool grounded,
         out MoveDefinition result)
     {
         result = null;
-
-        if (!inputBuffer.TryGetOldestInput(
-                out BufferedInput buffered))
-        {
+        if (!inputBuffer.TryGetOldestInput(out BufferedInput buffered))
             return false;
-        }
 
-        for (int i = 0; i < moves.Length; i++)
+        int bestPriority = -1;
+        foreach (MoveDefinition move in moves)
         {
-            MoveDefinition move = moves[i];
-
-            if (!CheckBufferedMove(buffered, move))
-            {
+            if (!move || !move.CanUseWhileGrounded(grounded) || !CheckBufferedMove(buffered, move))
                 continue;
-            }
+
+            int priority = move.GetInputPriority(buffered.direction);
+            if (priority <= bestPriority) continue;
 
             result = move;
-
-            inputBuffer.ConsumeInput(buffered);
-
-            return true;
+            bestPriority = priority;
         }
 
-        return false;
+        if (!result) return false;
+        inputBuffer.ConsumeInput(buffered);
+        return true;
     }
 }

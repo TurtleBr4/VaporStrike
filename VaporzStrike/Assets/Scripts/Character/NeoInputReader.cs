@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 [DefaultExecutionOrder(-150)]
 public class NeoInputReader : MonoBehaviour
@@ -39,6 +40,7 @@ public class NeoInputReader : MonoBehaviour
     private bool shield;
     private bool grab;
     private bool parry;
+    private InputSnapshot pendingPresses;
 
     private void Start()
     {
@@ -59,10 +61,37 @@ public class NeoInputReader : MonoBehaviour
             Debug.LogWarning("Player input is missing one or more gameplay actions (Move, Attack, Special, Jump).", this);
     }
 
-    private void Update()
+    private void OnEnable()
+    {
+        InputSystem.onAfterUpdate += CapturePresses;
+    }
+
+    private void OnDisable()
+    {
+        InputSystem.onAfterUpdate -= CapturePresses;
+        pendingPresses = default;
+    }
+
+    private void CapturePresses()
+    {
+        // Keep short taps that begin and end between physics ticks.
+        var updateType = InputState.currentUpdateType;
+        if (updateType != InputUpdateType.Dynamic && updateType != InputUpdateType.Fixed)
+            return;
+
+        pendingPresses.attackPressed |= attackAction?.WasPressedThisFrame() ?? false;
+        pendingPresses.specialPressed |= specialAction?.WasPressedThisFrame() ?? false;
+        pendingPresses.jumpPressed |= jumpAction?.WasPressedThisFrame() ?? false;
+        pendingPresses.shieldPressed |= shieldAction?.WasPressedThisFrame() ?? false;
+        pendingPresses.grabPressed |= grabAction?.WasPressedThisFrame() ?? false;
+        pendingPresses.parryPressed |= parryAction?.WasPressedThisFrame() ?? false;
+    }
+
+    private void FixedUpdate()
     {
         ReadInput();
         UpdateFrame();
+        pendingPresses = default;
     }
 
     // =========================================================
@@ -130,22 +159,22 @@ public class NeoInputReader : MonoBehaviour
             parry;
 
         current.attackPressed =
-            attack && !previous.attack;
+            pendingPresses.attackPressed || (attack && !previous.attack);
 
         current.specialPressed =
-            special && !previous.special;
+            pendingPresses.specialPressed || (special && !previous.special);
 
         current.jumpPressed =
-            jump && !previous.jump;
+            pendingPresses.jumpPressed || (jump && !previous.jump);
 
         current.shieldPressed =
-            shield && !previous.shield;
+            pendingPresses.shieldPressed || (shield && !previous.shield);
 
         current.grabPressed =
-            grab && !previous.grab;
+            pendingPresses.grabPressed || (grab && !previous.grab);
 
         current.parryPressed =
-            parry && !previous.parry;
+            pendingPresses.parryPressed || (parry && !previous.parry);
 
         current.attackReleased =
             !attack && previous.attack;

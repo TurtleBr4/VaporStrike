@@ -48,13 +48,12 @@ public class FighterMoves : MonoBehaviour
         if (!playerMove) playerMove = GetComponent<PlayerMovement>();
         if (!inputReader) inputReader = GetComponent<NeoInputReader>();
         if (grab) grab.SetActive(false);
-        //TEMP FRAME LIMITER
-        Application.targetFrameRate = 60;
         idToAnimation = new Dictionary<int, AnimationClip>();
         psc = GetComponent<PlayerStateController>();
         foreach (MoveDefinition m in moves)
         {
-            idToAnimation[m.animationID] = animations[m.animationID];
+            if (m && animations != null && m.animationID >= 0 && m.animationID < animations.Length)
+                idToAnimation[m.animationID] = animations[m.animationID];
         }
 
         idToHitboxes = new Dictionary<int, MoveHitboxGroup>();
@@ -66,15 +65,25 @@ public class FighterMoves : MonoBehaviour
 
         aiController = GetComponent<AiAgent>();
     }
-    private void Update()
+    private void FixedUpdate()
     {
-        if (Time.timeScale == 0f)
-            return;
+        UpdateDefenseTimers();
 
         if (isAnimatingAndAttacking)
-            AttackingChecks();
+        {
+            if (currentMove && currentMove.isAirMove && psc.justLanded)
+            {
+                EndAttack();
+                psc.setActionability(true);
+            }
+            else
+            {
+                UpdateFacing();
+                AttackingChecks();
+            }
+        }
 
-        if (!UpdateSecondary() && psc.getActionablility())
+        if (!UpdateSecondary() && psc.getActionablility() && !playerMove.IsJumpSquatting)
         {
             if (!StartSecondary())
                 CheckMoves();
@@ -86,6 +95,13 @@ public class FighterMoves : MonoBehaviour
             CheckOtherAnimations();
         }
 
+        UpdateFacing();
+        combatTick++;
+    }
+
+    private void UpdateFacing()
+    {
+        if (!animControl) return;
         Vector3 angles = animControl.transform.eulerAngles;
         angles.y = (psc.getFacingRight() ? 90f : -90f) + modelYawOffset;
         animControl.transform.eulerAngles = angles;
@@ -95,55 +111,47 @@ public class FighterMoves : MonoBehaviour
 
     private void CheckMoves()
     {
-        // AI fighters use buffered inputs.
+        bool grounded = psc.getGrounded();
         if (aiController != null && aiController.enabled)
         {
-            MoveDefinition move;
-
-            if (!inputInterpreter.TryGetMove(moves, out move))
+            if (inputInterpreter.TryGetMove(moves, grounded, out MoveDefinition move))
             {
-                return;
+                UpdateFacing();
+                BeginMove(move);
             }
-
-            if (psc.getGrounded() && move.isAirMove)
-            {
-                return;
-            }
-
-            if (!psc.getGrounded() && !move.isAirMove)
-            {
-                return;
-            }
-
-            BeginMove(move);
             return;
         }
 
-        // Existing player-controlled workflow.
-        for (int i = 0; i < moves.Length; i++)
+        MoveDefinition selected = null;
+        int selectedPressFrame = -1;
+        int selectedDirectionPriority = -1;
+
+        foreach (MoveDefinition move in moves)
         {
-            MoveDefinition move = moves[i];
+            if (!move || !move.CanUseWhileGrounded(grounded)) continue;
 
-            if (!inputInterpreter.CheckMove(move))
-            {
+            int pressFrame = inputInterpreter.GetMovePressFrame(move);
+            if (pressFrame < 0 ||
+                (consumedMovePresses.TryGetValue(move.button, out int consumed) && pressFrame <= consumed))
                 continue;
-            }
 
-            if (psc.getGrounded() && move.isAirMove)
-            {
+            InputDirection pressedDirection = inputReader.GetSnapshot(inputReader.CurrentFrame - pressFrame).direction;
+            int directionPriority = move.GetInputPriority(pressedDirection);
+            if (pressFrame < selectedPressFrame ||
+                (pressFrame == selectedPressFrame && directionPriority <= selectedDirectionPriority))
                 continue;
-            }
 
-            if (!psc.getGrounded() && !move.isAirMove)
-            {
-                continue;
-            }
-
-            BeginMove(move);
-            return;
+            selected = move;
+            selectedPressFrame = pressFrame;
+            selectedDirectionPriority = directionPriority;
         }
-    }
 
+        if (!selected) return;
+        consumedMovePresses[selected.button] = selectedPressFrame;
+        if (grounded) playerMove.FaceGroundInput();
+        UpdateFacing();
+        BeginMove(selected);
+    }
 
     public MoveDefinition[] GetMoves()
     {
@@ -153,67 +161,88 @@ public class FighterMoves : MonoBehaviour
 
     private void CheckOtherAnimations()
     {
-        if (frameCount == 0)
+        if (!animControl || nonAttackingAnimations == null) return;
+
+        int index;
+        string key;
+        if (psc.justJumped)
         {
-            if (psc.getMoving() && psc.getGrounded() && !animControl.IsPlaying("Walk")) //walking and running
-            {
-                currentAnimation = nonAttackingAnimations[1];
-                animControl.AddClip(currentAnimation, "Walk");
-                animControl.Play("Walk");
-            }
-
-            if (!psc.getMoving() && psc.getGrounded() && !(animControl.IsPlaying("Idle") || animControl.IsPlaying("Jump") || animControl.IsPlaying("Landing")))
-            {
-                currentAnimation = nonAttackingAnimations[0];
-                animControl.AddClip(currentAnimation, "Idle");
-                animControl.Play("Idle");
-            }
-            if (psc.justJumped && !animControl.IsPlaying("Jump"))
-            {
-                animControl.Stop();
-                currentAnimation = nonAttackingAnimations[2];
-                animControl.AddClip(currentAnimation, "Jump");
-                animControl.Play("Jump");
-            }
-            if (!animControl.IsPlaying("Landing") && psc.justLanded)
-            {
-                currentAnimation = nonAttackingAnimations[3];
-                animControl.AddClip(currentAnimation, "Landing");
-                animControl.Play("Landing");
-            }
-
-            if (!psc.getMoving() && !psc.getGrounded() && !(animControl.IsPlaying("AirIdle") || animControl.IsPlaying("Jump") || animControl.IsPlaying("Landing") || animControl.IsPlaying("Idle")))
-            {
-                currentAnimation = nonAttackingAnimations[4];
-                animControl.AddClip(currentAnimation, "AirIdle");
-                animControl.Play("AirIdle");
-            }
+            index = 2;
+            key = "Jump";
+        }
+        else if (psc.justLanded || (psc.landingRecovery && animControl.IsPlaying("Landing")))
+        {
+            index = 3;
+            key = "Landing";
+        }
+        else if (!psc.getGrounded())
+        {
+            if (animControl.IsPlaying("Jump")) return;
+            index = 4;
+            key = "AirIdle";
+        }
+        else if (psc.getMoving())
+        {
+            index = 1;
+            key = "Walk";
+        }
+        else
+        {
+            if (animControl.IsPlaying("Jump")) return;
+            index = 0;
+            key = "Idle";
         }
 
+        bool restartJump = psc.justJumped && animControl.IsPlaying("Jump");
+        if (!restartJump && key == locomotionAnimation && animControl.IsPlaying(key)) return;
+        if (index >= nonAttackingAnimations.Length || !nonAttackingAnimations[index]) return;
+
+        animControl.AddClip(nonAttackingAnimations[index], key);
+        if (restartJump)
+        {
+            animControl.Stop(key);
+            animControl.Play(key);
+        }
+        else
+        {
+            animControl.CrossFade(key, 0.04f);
+        }
+        locomotionAnimation = key;
     }
 
     private void BeginMove(MoveDefinition move)
     {
         EndAttack();
-        if (animControl.isPlaying)
-        {
-            animControl.Stop();
-        }
-
-        idToAnimation.TryGetValue(move.animationID, out currentAnimation);
-        animControl.AddClip(currentAnimation, move.name);
-        animControl.Play(move.name);
+        locomotionAnimation = null;
+        if (animControl) animControl.Stop();
 
         isAnimatingAndAttacking = true;
-        frameCount = move.frameTime;
-
+        frameCount = Mathf.Max(0, move.frameTime);
         currentMove = move;
-        SpawnProp(move);
         projectileFired = false;
 
-
-
+        if (animControl && idToAnimation.TryGetValue(move.animationID, out currentAnimation) && currentAnimation)
+        {
+            animControl.AddClip(currentAnimation, move.name);
+            AnimationState state = animControl[move.name];
+            state.speed = 0f;
+            state.wrapMode = WrapMode.ClampForever;
+            animControl.Play(move.name);
+            SampleAttackPose();
+        }
+        SpawnProp(move);
         psc.setActionability(false);
+    }
+
+    private void SampleAttackPose()
+    {
+        if (!animControl || !currentAnimation) return;
+        AnimationState state = animControl[currentMove.name];
+        if (state == null) return;
+
+        // Authored move frames drive the legacy clip and its attached hitboxes.
+        state.normalizedTime = 1f - frameCount / (float)Mathf.Max(1, currentMove.frameTime);
+        animControl.Sample();
     }
 
     private void AttackingChecks()
@@ -223,39 +252,24 @@ public class FighterMoves : MonoBehaviour
             return;
         }
 
+        SampleAttackPose();
+
+        bool displacing = false;
         if (currentMove.hasDisplacement)
         {
-            int startFrame = currentMove.displacementStartFrame;
-            int endFrame = currentMove.displacementEndFrame;
-
-            if (frameCount == startFrame)
-            {
-                psc.setDisplacement(true);
-            }
-
-            int firstFrame = Mathf.Max(startFrame, endFrame);
-            int lastFrame = Mathf.Min(startFrame, endFrame);
-
-            if (frameCount <= firstFrame && frameCount >= lastFrame)
+            int firstFrame = Mathf.Max(currentMove.displacementStartFrame, currentMove.displacementEndFrame);
+            int lastFrame = Mathf.Min(currentMove.displacementStartFrame, currentMove.displacementEndFrame);
+            displacing = frameCount <= firstFrame && frameCount >= lastFrame;
+            if (displacing)
             {
                 int duration = firstFrame - lastFrame + 1;
                 Vector2 direction = currentMove.displacementDirection;
+                if (!psc.getFacingRight()) direction.x *= -1f;
 
-                if (!psc.getFacingRight())
-                {
-                    direction.x *= -1f;
-                }
-
-                direction.Normalize();
-                float distancePerFrame = currentMove.displacementMagnitude / duration;
-                playerMove.DoDisplacement(direction, distancePerFrame);
-            }
-
-            if (frameCount == endFrame)
-            {
-                psc.setDisplacement(false);
+                playerMove.DoDisplacement(direction.normalized, currentMove.displacementMagnitude / duration);
             }
         }
+        psc.setDisplacement(displacing);
 
         if (currentMove.isProjectileMove && !projectileFired &&
             frameCount == Mathf.Clamp(currentMove.projectileFrame, 0, currentMove.frameTime))
@@ -315,6 +329,9 @@ public class FighterMoves : MonoBehaviour
                 activeHitboxesThisFrame.Add(group.hitboxes[hitboxId]);
             }
         }
+
+        if (count == 0 && group.hitboxes.Length > 0 && currentMove.IsLegacyHitboxActive(frameCount))
+            activeHitboxesThisFrame.Add(group.hitboxes[0]);
 
         // combine windows before toggling in case they share a hitbox
         foreach (GameObject hitbox in group.hitboxes)
@@ -384,7 +401,10 @@ public class FighterMoves : MonoBehaviour
     private Player captive;
     private GrabBox captureBox;
     private int secondaryFrames;
-    private int captureFrame;
+    private int combatTick;
+    private int captureTick = -1;
+    private string locomotionAnimation;
+    private readonly Dictionary<GameInput, int> consumedMovePresses = new Dictionary<GameInput, int>();
     private int consumedGrabFrame = -1;
 
     [Header("Move attachments")]
@@ -406,6 +426,7 @@ public class FighterMoves : MonoBehaviour
         psc.setSuccessfulGrab(value == Secondary.Hold);
         if (grab && value != Secondary.Grab) grab.SetActive(false);
         if (shield && value != Secondary.Block) shield.SetActive(false);
+        if (value != Secondary.None) locomotionAnimation = null;
     }
 
     private bool StartSecondary()
@@ -432,6 +453,7 @@ public class FighterMoves : MonoBehaviour
             PlaySecondary(5, "Grab");
             secondaryFrames = Mathf.Max(1, grabDuration);
             UpdateGrabWindow();
+            secondaryFrames--;
             return true;
         }
         if (!inputReader.IsHeld(GameInput.Shield)) return false;
@@ -464,7 +486,7 @@ public class FighterMoves : MonoBehaviour
             case Secondary.Grab:
                 break;
             case Secondary.Hold:
-                if (Time.frameCount == captureFrame) break;
+                if (combatTick == captureTick) break;
                 bool pressed = HumanInput && (inputReader.WasPressed(GameInput.Attack) ||
                     inputReader.WasPressed(GameInput.Grab));
                 if (--secondaryFrames <= 0 || pressed)
@@ -481,7 +503,7 @@ public class FighterMoves : MonoBehaviour
     }
 
     // Trigger callbacks run after FixedUpdate. Even a one-tick parry spans one physics simulation.
-    private void FixedUpdate()
+    private void UpdateDefenseTimers()
     {
         if (secondary == Secondary.Grab)
         {
@@ -493,11 +515,8 @@ public class FighterMoves : MonoBehaviour
             }
         }
         if (advantageTicks > 0) advantageTicks--;
-        if (psc && psc.getParrying())
-        {
-            if (parryTicks > 0) parryTicks--;
-            else psc.setParrying(false);
-        }
+        if (psc.getParrying() && --parryTicks <= 0)
+            psc.setParrying(false);
         if (secondary == Secondary.Parry && !psc.getParrying() && secondaryFrames-- <= 0)
             SetSecondary(Secondary.None);
         if (IsParryStunned && --stunTicks <= 0)
@@ -615,7 +634,7 @@ public class FighterMoves : MonoBehaviour
         captureBox = box;
         target.playerMove.takeInGrabPosition(grabHoldPoint ? grabHoldPoint : box.transform);
         target.psc.setGettingGrabbed(true);
-        captureFrame = Time.frameCount;
+        captureTick = combatTick;
         secondaryFrames = Mathf.Max(1, maxHoldFrames);
         SetSecondary(Secondary.Hold);
     }

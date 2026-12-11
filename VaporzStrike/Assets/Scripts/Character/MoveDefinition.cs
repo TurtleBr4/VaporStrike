@@ -29,7 +29,23 @@ public class MoveDefinition : ScriptableObject
     public int animationID = 0;
 
     [Header("Data")]
+    [Tooltip("Air-only move. Ground specials also work in the air as a fallback.")]
     public bool isAirMove = false;
+
+    public bool CanUseWhileGrounded(bool grounded)
+    {
+        return grounded ? !isAirMove : isAirMove || button == GameInput.Special;
+    }
+
+    internal int GetInputPriority(InputDirection pressedDirection)
+    {
+        int directionPriority = direction == pressedDirection ? 2 :
+            direction == InputDirection.Neutral ? 0 : 1;
+
+        // Prefer a dedicated aerial version when direction matches equally well.
+        return directionPriority * 2 + (isAirMove ? 1 : 0);
+    }
+
     public int frameTime; // Includes end lag.
     public int hitStun;
     public int cancelTime; // Frame when the player can act again. 0 means no cancel.
@@ -58,4 +74,13 @@ public class MoveDefinition : ScriptableObject
     public int[] hitboxIDs;
     public int[] hitboxStartFrames;
     public int[] hitboxEndFrames;
+
+    [SerializeField, HideInInspector] private int hitboxStartFrame;
+    [SerializeField, HideInInspector] private int hitboxEndFrame;
+
+    internal bool IsLegacyHitboxActive(int remainingFrames)
+    {
+        return remainingFrames <= Mathf.Max(hitboxStartFrame, hitboxEndFrame) &&
+            remainingFrames > Mathf.Min(hitboxStartFrame, hitboxEndFrame);
+    }
 }

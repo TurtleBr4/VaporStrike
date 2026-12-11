@@ -1,6 +1,7 @@
 
 using UnityEngine;
 
+[DefaultExecutionOrder(-110)]
 public class AiAgent : MonoBehaviour
 {
     [Header("References")]
@@ -42,7 +43,7 @@ public class AiAgent : MonoBehaviour
         nextJumpTime = Time.time + Random.Range(jumpCooldownMin, jumpCooldownMax);
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (target == null)
         {
@@ -59,9 +60,6 @@ public class AiAgent : MonoBehaviour
 
         float distance = Mathf.Abs(difference);
 
-        // Always face the opponent.
-        psc.setFacingRight(difference >= 0f);
-
         // Do not make decisions while unable to act.
         if (!psc.getActionablility())
         {
@@ -69,8 +67,10 @@ public class AiAgent : MonoBehaviour
             return;
         }
 
+        psc.setFacingRight(difference >= 0f);
+
         //approach if too far away.
-        if (distance > approachDistance)
+        if (distance > Mathf.Min(approachDistance, attackRange * 0.9f))
         {
             playerMovement.SetAIMovementInput(new Vector2(Mathf.Sign(difference), 0f));
         }
@@ -126,10 +126,7 @@ public class AiAgent : MonoBehaviour
             if (move == null)
                 continue;
 
-            if (grounded && move.isAirMove)
-                continue;
-
-            if (!grounded && !move.isAirMove)
+            if (!move.CanUseWhileGrounded(grounded))
                 continue;
 
             if (move.direction != InputDirection.Neutral && move.direction != direction)
@@ -151,10 +148,7 @@ public class AiAgent : MonoBehaviour
             if (move == null)
                 continue;
 
-            if (grounded && move.isAirMove)
-                continue;
-
-            if (!grounded && !move.isAirMove)
+            if (!move.CanUseWhileGrounded(grounded))
                 continue;
 
             if (move.direction != InputDirection.Neutral && move.direction != direction)

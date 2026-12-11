@@ -268,6 +268,13 @@ public class GameManager : MonoBehaviour
     */
     #endregion
     public static GameManager instance;
+    public const int GameplayTicksPerSecond = 60;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void SetGameplayTickRate()
+    {
+        Time.fixedDeltaTime = 1f / GameplayTicksPerSecond;
+    }
 
 
     [Header("Static/Global Variables/Constants")]

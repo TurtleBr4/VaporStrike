@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class InputBuffer : MonoBehaviour
 {
     [SerializeField] private NeoInputReader inputReader;
@@ -9,7 +10,7 @@ public class InputBuffer : MonoBehaviour
     private List<BufferedInput> bufferedInputs =
         new List<BufferedInput>();
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (inputReader != null)
         {
